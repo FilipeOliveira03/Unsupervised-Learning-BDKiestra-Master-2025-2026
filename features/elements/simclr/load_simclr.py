@@ -12,8 +12,9 @@ def load_model_simclr(device):
     n_features_res50 = resnet50.fc.in_features
 
 
-    #model = SimCLR(resnet18, projection_dim, n_features_res18)
-    model = SimCLR(resnet50, projection_dim, n_features_res50)
+    model = SimCLR(resnet18, projection_dim, n_features_res18)
+
+    #model = SimCLR(resnet50, projection_dim, n_features_res50)
 
     model.to(device)
 
