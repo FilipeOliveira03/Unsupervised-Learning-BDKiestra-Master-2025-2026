@@ -6,13 +6,49 @@ from torchvision import transforms
 images_path_val_zgrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/val/zgrowth'
 
 def apply_crop():
+    # preprocess = transforms.Compose([
+    #     transforms.CenterCrop(1620),
+    #     transforms.RandomResizedCrop(224, scale=(0.5, 1.0)),
+    #     transforms.RandomHorizontalFlip(),
+    #     transforms.RandomVerticalFlip(),
+    #     transforms.ColorJitter(0.8, 0.8, 0.8, 0.2),
+    #     transforms.RandomGrayscale(p=0.2),
+    #     transforms.GaussianBlur(kernel_size=5),
+    # ])
+
+    def get_color_distortion(s=1.0):
+        color_jitter = transforms.ColorJitter(
+            0.8 * s,  # brightness
+            0.8 * s,  # contrast
+            0.8 * s,  # saturation
+            0.2 * s  # hue
+        )
+
+        return transforms.Compose([
+            transforms.RandomApply([color_jitter], p=0.8),
+            transforms.RandomGrayscale(p=0.2),
+        ])
+
     preprocess = transforms.Compose([
-        transforms.CenterCrop(1710),
+        # transforms.RandomResizedCrop(
+        #     size=224,
+        #     scale=(0.08, 1.0),
+        #     ratio=(0.75, 1.333)
+        # ),
+        transforms.CenterCrop(1620),
+        transforms.RandomHorizontalFlip(p=0.5),
+        get_color_distortion(s=1.0),
+        transforms.RandomApply(
+            [transforms.GaussianBlur(kernel_size=23, sigma=(0.1, 2.0))],
+            p=0.5
+        ),
     ])
+
 
     for i, fname in enumerate(sorted(os.listdir(images_path_val_zgrowth))):
         if fname.lower().endswith(".avif"):
-            if i < 2:
+            if i < 20:
+                print(fname)
                 path = os.path.join(images_path_val_zgrowth, fname)
 
                 img = Image.open(path).convert("RGB")

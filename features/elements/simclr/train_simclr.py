@@ -9,7 +9,7 @@ from lightly.loss import NTXentLoss
 
 
 def training_simclr(dataloader, simclr_model, device, model_name_save, num_epochs=100,
-                    train_path='/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/',
+                    train_path='/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/',
                     initial_lr=1e-4,temperature =0.5):
     simclr_model.to(device)
     optimizer = Adam(simclr_model.parameters(), lr=initial_lr)
@@ -21,6 +21,8 @@ def training_simclr(dataloader, simclr_model, device, model_name_save, num_epoch
         total_loss = 0.0
 
         for batch_aug_1, batch_aug_2, names in dataloader[0]:
+
+            #@todo visualize tenho que denormalizar para ver
             batch_aug_1 = batch_aug_1.to(device)
             batch_aug_2 = batch_aug_2.to(device)
 
