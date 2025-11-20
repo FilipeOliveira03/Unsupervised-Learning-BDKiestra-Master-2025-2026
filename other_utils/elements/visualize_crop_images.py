@@ -30,16 +30,13 @@ def apply_crop():
         ])
 
     preprocess = transforms.Compose([
-        # transforms.RandomResizedCrop(
-        #     size=224,
-        #     scale=(0.08, 1.0),
-        #     ratio=(0.75, 1.333)
-        # ),
         transforms.CenterCrop(1620),
-        transforms.RandomHorizontalFlip(p=0.5),
+        transforms.RandomResizedCrop(224, scale=(0.5, 1.0)),
+        transforms.RandomHorizontalFlip(),
+        transforms.RandomVerticalFlip(),
         get_color_distortion(s=1.0),
         transforms.RandomApply(
-            [transforms.GaussianBlur(kernel_size=23, sigma=(0.1, 2.0))],
+            [transforms.GaussianBlur(kernel_size=5, sigma=(0.1, 2.0))],
             p=0.5
         ),
     ])
@@ -48,7 +45,6 @@ def apply_crop():
     for i, fname in enumerate(sorted(os.listdir(images_path_val_zgrowth))):
         if fname.lower().endswith(".avif"):
             if i < 20:
-                print(fname)
                 path = os.path.join(images_path_val_zgrowth, fname)
 
                 img = Image.open(path).convert("RGB")

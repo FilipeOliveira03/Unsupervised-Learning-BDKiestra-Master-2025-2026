@@ -11,6 +11,8 @@ def paths_datasets_vm(path: str):
         return '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/test/zgrowth'
     elif path == "only_growth":
         return '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/growth_no-growth_set/growth'
+    elif path == "raw_data":
+        return '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Raw/converted_raw'
     else:
         return 'Path not recognized'
 
@@ -25,11 +27,11 @@ def paths_models_weights_dowmloaded(name_model: str):
         return 'Path not recognized'
 
 def paths_models_trained_vm(name_model: str):
-    if name_model == "simclr_res18_stl10":
+    if name_model == "simclr_res18_stl10": #change models_need_try for simclr
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/simclr_res18_stl10_model.pth'
-    elif name_model == "simclr_res18_cifar10":
+    elif name_model == "simclr_res18_cifar10": #change models_need_try for simclr
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/simclr_res18_cifar10_model.pth'
-    elif name_model == "simclr_res50_stl10":
+    elif name_model == "simclr_res50_stl10": #change models_need_try for simclr
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/simclr_res50_stl10_model.pth'
     else:
         return 'Name not recognized'

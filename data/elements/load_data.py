@@ -47,12 +47,12 @@ def get_data_dataloader(images_path: str):
 
     return dataloader, image_names
 
-def get_data_dataloader_aug(images_path: str, batch_size = 64, num_workers = 8):
+def get_data_dataloader_aug(images_path: str, batch_size = 128, num_workers = 8):
     dataset = SimCLRDataset(images_path)
     dataloader = DataLoader(
         dataset,
         batch_size=batch_size,
-        shuffle=True,
+        shuffle=False,
         num_workers=num_workers,
         pin_memory=True
     )

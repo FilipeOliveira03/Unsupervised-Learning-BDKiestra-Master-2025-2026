@@ -40,14 +40,14 @@ class SimCLRDataset(Dataset):
         # Transformações SimCLR (augmentations aleatórias)
         self.transform = transforms.Compose([
             transforms.CenterCrop(1620),
-            # transforms.RandomResizedCrop(
-            #     size=224,
-            #     scale=(0.08, 1.0),
-            #     ratio=(0.75, 1.333)
-            # ),
+            transforms.RandomResizedCrop(224, scale=(0.5, 1.0)),
             transforms.RandomHorizontalFlip(p=0.5),
+            transforms.RandomVerticalFlip(p=0.5),
             get_color_distortion(s=1.0),
-            transforms.RandomApply([transforms.GaussianBlur(kernel_size=23, sigma=(0.1, 2.0))], p=0.5),
+            transforms.RandomApply(
+                [transforms.GaussianBlur(kernel_size=5, sigma=(0.1, 2.0))],
+                p=0.5
+            ),
             transforms.ToTensor(),
         ])
 

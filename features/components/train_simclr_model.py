@@ -10,6 +10,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 images_path_val_ngrowth = paths_datasets_vm('anomaly_validation_ngrowth')
 images_path_val_zgrowth = paths_datasets_vm('anomaly_validation_zgrowth')
 images_path_growth = paths_datasets_vm('only_growth')
+images_raw_data = paths_datasets_vm('raw_data')
 
 def training (path_weight:str, model_name:str, use_resnet50: bool):
 
@@ -17,6 +18,7 @@ def training (path_weight:str, model_name:str, use_resnet50: bool):
         get_data_dataloader_aug(images_path_val_ngrowth),
         get_data_dataloader_aug(images_path_val_zgrowth),
         get_data_dataloader_aug(images_path_growth),
+        # get_data_dataloader_aug(images_raw_data),
     ]
 
     simclr_model = load_model_simclr(device, use_resnet50=use_resnet50)
