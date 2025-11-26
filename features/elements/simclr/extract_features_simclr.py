@@ -3,10 +3,9 @@ import torch
 
 def extract_features_simclr(datasets, device, simclr_model):
 
+    simclr_model.eval()
     image_names = []
     features_extracted = []
-
-    simclr_model.eval()
 
     with torch.no_grad():
         for dataloader, batch_image_names in datasets:
@@ -18,16 +17,14 @@ def extract_features_simclr(datasets, device, simclr_model):
                 if imgs.dim() == 3:
                     imgs = imgs.unsqueeze(0)
 
-                # Forward pass (em batch, não uma por uma)
-                outputs = simclr_model.encoder(imgs)
+                feats = simclr_model.projector(simclr_model.encoder(imgs))
 
-                # Armazena as features e nomes correspondentes
                 batch_size = imgs.size(0)
                 names = batch_image_names[img_idx:img_idx + batch_size]
                 img_idx += batch_size
 
                 image_names.extend(names)
-                features_extracted.append(outputs.cpu())
+                features_extracted.append(feats.cpu())
 
     all_features = torch.cat(features_extracted, dim=0)
 

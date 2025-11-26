@@ -1,5 +1,6 @@
 from clustering.elements.clustering.gmm import gmm_predictions
 from clustering.elements.dimen_reduce.pca import pca_reduce_features
+from clustering.elements.dimen_reduce.umap import umap_reduce_features
 from clustering.utils.reduce_dim_feat import reduce_dim_features
 
 

@@ -41,13 +41,11 @@ class SimCLRDataset(Dataset):
         self.transform = transforms.Compose([
             transforms.CenterCrop(1620),
             transforms.RandomResizedCrop(224, scale=(0.5, 1.0)),
-            transforms.RandomHorizontalFlip(p=0.5),
-            transforms.RandomVerticalFlip(p=0.5),
-            get_color_distortion(s=1.0),
-            transforms.RandomApply(
-                [transforms.GaussianBlur(kernel_size=5, sigma=(0.1, 2.0))],
-                p=0.5
-            ),
+            transforms.RandomHorizontalFlip(),
+            transforms.RandomVerticalFlip(),
+            transforms.ColorJitter(0.8, 0.8, 0.8, 0.2),
+            transforms.RandomGrayscale(p=0.2),
+            transforms.GaussianBlur(kernel_size=5),
             transforms.ToTensor(),
         ])
 

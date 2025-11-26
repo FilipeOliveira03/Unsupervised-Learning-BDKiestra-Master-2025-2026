@@ -27,12 +27,18 @@ def paths_models_weights_dowmloaded(name_model: str):
         return 'Path not recognized'
 
 def paths_models_trained_vm(name_model: str):
-    if name_model == "simclr_res18_stl10": #change models_need_try for simclr
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/simclr_res18_stl10_model.pth'
-    elif name_model == "simclr_res18_cifar10": #change models_need_try for simclr
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/simclr_res18_cifar10_model.pth'
-    elif name_model == "simclr_res50_stl10": #change models_need_try for simclr
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/simclr/simclr_res50_stl10_model.pth'
+    if name_model == "simclr_res18_stl10_trained_raw":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_raw/simclr_res18_stl10_model.pth'
+    elif name_model == "simclr_res18_cifar10_trained_raw":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_raw/simclr_res18_cifar10_model.pth'
+    elif name_model == "simclr_res50_stl10_trained_raw":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_raw/simclr_res50_stl10_model.pth'
+    elif name_model == "simclr_res18_stl10_trained_validation_growth":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_validation_growth/simclr_res18_stl10_model.pth'
+    elif name_model == "simclr_res18_cifar10_raw_data_trained_validation_growth":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_validation_growth/simclr_res18_cifar10_model.pth'
+    elif name_model == "simclr_res50_stl10_raw_data_trained_validation_growth":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_validation_growth/simclr_res50_stl10_model.pth'
     else:
         return 'Name not recognized'
 
@@ -44,6 +50,12 @@ def paths_features_vm(name_features: str):
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_simclr_res18_cifar10.npz'
     elif name_features == "simclr_res50_stl10":
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_simclr_res50_stl10.npz'
+    elif name_features == "normal_resnet18":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_normal_res18.npz'
+    elif name_features == "normal_resnet50":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_normal_res50.npz'
+    elif name_features == "dino":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_dino.npz'
     else:
         return 'Path not recognized'
 

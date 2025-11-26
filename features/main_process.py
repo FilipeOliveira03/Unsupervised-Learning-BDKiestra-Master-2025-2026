@@ -1,7 +1,10 @@
 import torch
 
 from data.elements.load_data import get_data_dataloader
+from features.components.create_feat_dino import process_get_features_dino
+from features.components.create_feat_resnet18 import process_get_features_resnet18
 from features.components.create_feat_simclr import process_get_features_simclr
+from features.elements.resnet18.load_resnet18 import load_model_resnet
 from features.elements.simclr.load_simclr import load_model_simclr
 from other_utils.elements.paths_vm import *
 
@@ -44,15 +47,37 @@ def feature_extraction_own_models(use_resnet50: bool, path_model: str, path_save
     process_get_features_simclr(dataset, simclr_model, device,
                                 path_save_features)
 
+def feature_extraction_resnet(use_resnet50: bool, path_save_features: str):
+    dataset = [
+        get_data_dataloader(images_path_test_ngrowth),
+        get_data_dataloader(images_path_test_zgrowth),
+    ]
+
+    process_get_features_resnet18(dataset, path_save_features, use_resnet50)
+
+def feature_extraction_dino(path_save_features: str):
+    dataset = [
+        get_data_dataloader(images_path_test_ngrowth),
+        get_data_dataloader(images_path_test_zgrowth),
+    ]
+
+    process_get_features_dino(dataset, path_save_features)
+
 if __name__ == '__main__':
-    path_model = paths_models_weights_dowmloaded('simclr_res18_stl10')
-    path_save_features = paths_features_vm('simclr_res18_stl10')
-    feature_extraction_downloaded_weights(use_resnet50=False, path_model=path_model, path_save_features=path_save_features)
+    # path_model = paths_models_trained_vm('simclr_res18_stl10_trained_validation_growth')
+    # path_save_features = paths_features_vm('simclr_res18_stl10')
+    # feature_extraction_own_models(use_resnet50=False, path_model=path_model, path_save_features=path_save_features)
 
-    path_model = paths_models_weights_dowmloaded('simclr_res18_cifar10')
-    path_save_features = paths_features_vm('simclr_res18_cifar10')
-    feature_extraction_downloaded_weights(use_resnet50=False, path_model=path_model, path_save_features=path_save_features)
+    # path_model = paths_models_trained_vm('simclr_res18_cifar10_raw_data_trained_validation_growth')
+    # path_save_features = paths_features_vm('simclr_res18_cifar10')
+    # feature_extraction_own_models(use_resnet50=False, path_model=path_model, path_save_features=path_save_features)
+    #
+    # path_model = paths_models_trained_vm('simclr_res50_stl10_raw_data_trained_validation_growth')
+    # path_save_features = paths_features_vm('simclr_res50_stl10')
+    # feature_extraction_own_models(use_resnet50=True, path_model=path_model, path_save_features=path_save_features)
 
-    path_model = paths_models_weights_dowmloaded('simclr_res50_stl10')
-    path_save_features = paths_features_vm('simclr_res50_stl10')
-    feature_extraction_downloaded_weights(use_resnet50=True, path_model=path_model, path_save_features=path_save_features)
+    # path_save_features = paths_features_vm('normal_resnet50')
+    # feature_extraction_resnet(use_resnet50=True, path_save_features=path_save_features)
+
+    path_save_features = paths_features_vm('dino')
+    feature_extraction_dino(path_save_features=path_save_features)

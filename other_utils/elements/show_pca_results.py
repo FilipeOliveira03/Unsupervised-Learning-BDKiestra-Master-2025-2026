@@ -2,7 +2,7 @@ import pandas as pd
 from matplotlib import pyplot as plt
 import plotly.express as px
 
-def show_results(pca_fit, predictions, image_names, type_graph):
+def show_results(pca_fit, predictions, image_names, type_graph, component):
 
     df_plot = pd.DataFrame({
         "PC1": pca_fit[:, 0],
@@ -21,6 +21,7 @@ def show_results(pca_fit, predictions, image_names, type_graph):
             title="(PCA 2D)"
         )
 
+
         fig.show()
     elif type_graph == 'plot':
         plt.figure(figsize=(8, 6))
@@ -32,5 +33,6 @@ def show_results(pca_fit, predictions, image_names, type_graph):
         # adiciona legenda com os clusters
         #legend = plt.legend(*scatter.legend_elements(), title="Legend")
         #plt.gca().add_artist(legend)
-
+        path_save = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/results/plot_save/'
+        plt.savefig(path_save + f"plot_graph_save_{component}.png", dpi=300, bbox_inches='tight')
         plt.show()

@@ -1,6 +1,6 @@
 import torch
 
-def extract_features(datasets, device, resnet18_model):
+def extract_features_resnet(datasets, device, resnet18_model):
     image_names = []
     features_extracted = []
 

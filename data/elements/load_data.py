@@ -7,7 +7,7 @@ from torchvision import transforms
 from features.elements.simclr.simclr_class.class_simclr import SimCLRDataset
 
 
-def get_data_dataloader(images_path: str):
+def get_data_dataloader(images_path: str, batch_size = 128):
 
     #the order matters
     preprocess_normal = transforms.Compose([
@@ -39,7 +39,7 @@ def get_data_dataloader(images_path: str):
 
     dataloader = DataLoader(
         dataset,
-        batch_size=32,
+        batch_size=batch_size,
         shuffle=False,
         num_workers=8,
         pin_memory=True
