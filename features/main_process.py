@@ -55,13 +55,13 @@ def feature_extraction_resnet(use_resnet50: bool, path_save_features: str):
 
     process_get_features_resnet18(dataset, path_save_features, use_resnet50)
 
-def feature_extraction_dino(path_save_features: str):
+def feature_extraction_dino(model_name: str, path_save_features: str):
     dataset = [
         get_data_dataloader(images_path_test_ngrowth),
         get_data_dataloader(images_path_test_zgrowth),
     ]
 
-    process_get_features_dino(dataset, path_save_features)
+    process_get_features_dino(dataset, path_save_features, model_name, is_resnet=True)
 
 if __name__ == '__main__':
     # path_model = paths_models_trained_vm('simclr_res18_stl10_trained_validation_growth')
@@ -80,4 +80,19 @@ if __name__ == '__main__':
     # feature_extraction_resnet(use_resnet50=True, path_save_features=path_save_features)
 
     path_save_features = paths_features_vm('dino')
-    feature_extraction_dino(path_save_features=path_save_features)
+    model_name = 'dino_vits16'
+
+    '''
+    Dino V1
+    - 'dino_vits16' (Default: Fast, Good balance)
+    - 'dino_vits8'  (Best for small details/textures)
+    - 'dino_vitb16' (Larger model, more capacity)
+    - 'dino_resnet50' (Standard ResNet architecture)
+    
+    Dino V2
+    - 'dinov2_vits14'
+    - 'dinov2_vitb14'
+    - 'dinov2_vitl14'
+    - 'dinov2_vitg14'
+    '''
+    feature_extraction_dino(path_save_features=path_save_features, model_name=model_name)

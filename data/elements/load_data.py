@@ -20,6 +20,16 @@ def get_data_dataloader(images_path: str, batch_size = 128):
         )
     ])
 
+    preprocess_dinov2 = transforms.Compose([
+        transforms.CenterCrop(1710),
+        transforms.Resize((518, 518)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225]
+        )
+    ])
+
     image_normal_tensors = []
     image_names = []
 
