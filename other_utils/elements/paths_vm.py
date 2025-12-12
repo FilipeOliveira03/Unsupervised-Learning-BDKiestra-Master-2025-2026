@@ -35,27 +35,39 @@ def paths_models_trained_vm(name_model: str):
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_raw/simclr_res50_stl10_model.pth'
     elif name_model == "simclr_res18_stl10_trained_validation_growth":
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_validation_growth/simclr_res18_stl10_model.pth'
-    elif name_model == "simclr_res18_cifar10_raw_data_trained_validation_growth":
+    elif name_model == "simclr_res18_cifar10_trained_validation_growth":
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_validation_growth/simclr_res18_cifar10_model.pth'
-    elif name_model == "simclr_res50_stl10_raw_data_trained_validation_growth":
+    elif name_model == "simclr_res50_stl10_trained_validation_growth":
         return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/models/trained_validation_growth/simclr_res50_stl10_model.pth'
     else:
         return 'Name not recognized'
 
 
-def paths_features_vm(name_features: str):
-    if name_features == "simclr_res18_stl10":
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_simclr_res18_stl10.npz'
-    elif name_features == "simclr_res18_cifar10":
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_simclr_res18_cifar10.npz'
-    elif name_features == "simclr_res50_stl10":
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_simclr_res50_stl10.npz'
-    elif name_features == "normal_resnet18":
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_normal_res18.npz'
-    elif name_features == "normal_resnet50":
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_normal_res50.npz'
-    elif name_features == "dino":
-        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/feat_dino.npz'
+def paths_features_vm(name_features: str, model_name: str = None, folder: str = None):
+    if name_features == "simclr_res18_stl10_val":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/simclr/{folder}/feat_simclr_res18_stl10_val.npz'
+    elif name_features == "simclr_res18_stl10_test":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/simclr/{folder}/feat_simclr_res18_stl10_test.npz'
+    elif name_features == "simclr_res18_cifar10_val":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/simclr/{folder}/feat_simclr_res18_cifar10_val.npz'
+    elif name_features == "simclr_res18_cifar10_test":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/simclr/{folder}/feat_simclr_res18_cifar10_test.npz'
+    elif name_features == "simclr_res50_stl10_val":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/simclr/{folder}/feat_simclr_res50_stl10_val.npz'
+    elif name_features == "simclr_res50_stl10_test":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/simclr/{folder}/feat_simclr_res50_stl10_test.npz'
+    elif name_features == "normal_resnet18_val":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/resnet/feat_normal_res18_val.npz'
+    elif name_features == "normal_resnet18_test":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/resnet/feat_normal_res18_test.npz'
+    elif name_features == "normal_resnet50_val":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/resnet/feat_normal_res50_val.npz'
+    elif name_features == "normal_resnet50_test":
+        return '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/resnet/feat_normal_res50_test.npz'
+    elif name_features == "dino_val":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/dino/feat_{model_name}_val.npz'
+    elif name_features == "dino_test":
+        return f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_extracted/dino/feat_{model_name}_test.npz'
     else:
         return 'Path not recognized'
 
