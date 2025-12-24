@@ -11,7 +11,7 @@ def get_data_dataloader(images_path: str, batch_size = 128):
 
     #the order matters
     preprocess_normal = transforms.Compose([
-        transforms.CenterCrop(1620),
+        transforms.CenterCrop(1710),
         transforms.Resize((512, 512)),
         transforms.ToTensor(),
         transforms.Normalize(
@@ -21,7 +21,7 @@ def get_data_dataloader(images_path: str, batch_size = 128):
     ])
 
     preprocess_dinov2 = transforms.Compose([
-        transforms.CenterCrop(1620),
+        transforms.CenterCrop(1710),
         transforms.Resize((518, 518)),
         transforms.ToTensor(),
         transforms.Normalize(

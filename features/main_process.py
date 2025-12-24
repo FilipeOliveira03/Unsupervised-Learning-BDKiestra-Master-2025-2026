@@ -90,23 +90,23 @@ if __name__ == '__main__':
     SIMCLR NO FINETUNE IN HERE 
     '''
 
-    # path_model_res18_stl10 = paths_models_weights_dowmloaded('simclr_res18_stl10')
-    # path_save_features_val = paths_features_vm('simclr_res18_stl10_val', folder='no_finetune')
-    # path_save_features_test = paths_features_vm('simclr_res18_stl10_test', folder='no_finetune')
-    #
-    # feature_extraction_downloaded_weights(use_resnet50=False,path_model=path_model_res18_stl10 ,path_save_features_val=path_save_features_val,path_save_features_test=path_save_features_test)
-    #
-    # path_model_res18_cifar10 = paths_models_weights_dowmloaded('simclr_res18_cifar10')
-    # path_save_features_val = paths_features_vm('simclr_res18_cifar10_val', folder='no_finetune')
-    # path_save_features_test = paths_features_vm('simclr_res18_cifar10_test', folder='no_finetune')
-    #
-    # feature_extraction_downloaded_weights(use_resnet50=False,path_model=path_model_res18_cifar10 ,path_save_features_val=path_save_features_val,path_save_features_test=path_save_features_test)
-    #
-    # path_model_res50_stl10 = paths_models_weights_dowmloaded('simclr_res50_stl10')
-    # path_save_features_val = paths_features_vm('simclr_res50_stl10_val', folder='no_finetune')
-    # path_save_features_test = paths_features_vm('simclr_res50_stl10_test', folder='no_finetune')
-    #
-    # feature_extraction_downloaded_weights(use_resnet50=True,path_model=path_model_res50_stl10 ,path_save_features_val=path_save_features_val,path_save_features_test=path_save_features_test)
+    path_model_res18_stl10 = paths_models_weights_dowmloaded('simclr_res18_stl10')
+    path_save_features_val = paths_features_vm('simclr_res18_stl10_val', folder='no_finetune')
+    path_save_features_test = paths_features_vm('simclr_res18_stl10_test', folder='no_finetune')
+
+    feature_extraction_downloaded_weights(use_resnet50=False,path_model=path_model_res18_stl10 ,path_save_features_val=path_save_features_val,path_save_features_test=path_save_features_test)
+
+    path_model_res18_cifar10 = paths_models_weights_dowmloaded('simclr_res18_cifar10')
+    path_save_features_val = paths_features_vm('simclr_res18_cifar10_val', folder='no_finetune')
+    path_save_features_test = paths_features_vm('simclr_res18_cifar10_test', folder='no_finetune')
+
+    feature_extraction_downloaded_weights(use_resnet50=False,path_model=path_model_res18_cifar10 ,path_save_features_val=path_save_features_val,path_save_features_test=path_save_features_test)
+
+    path_model_res50_stl10 = paths_models_weights_dowmloaded('simclr_res50_stl10')
+    path_save_features_val = paths_features_vm('simclr_res50_stl10_val', folder='no_finetune')
+    path_save_features_test = paths_features_vm('simclr_res50_stl10_test', folder='no_finetune')
+
+    feature_extraction_downloaded_weights(use_resnet50=True,path_model=path_model_res50_stl10 ,path_save_features_val=path_save_features_val,path_save_features_test=path_save_features_test)
 
     '''
     SIMCLR FINETUNE SMALL DATA IN HERE 
@@ -120,49 +120,49 @@ if __name__ == '__main__':
     #                                       path_save_features_val=path_save_features_val,
     #                                       path_save_features_test=path_save_features_test)
 
-    path_model_res18_cifar10 = paths_models_trained_vm('simclr_res18_cifar10_trained_validation_growth')
-    path_save_features_val = paths_features_vm('simclr_res18_cifar10_val', folder='finetune_small_data')
-    path_save_features_test = paths_features_vm('simclr_res18_cifar10_test', folder='finetune_small_data')
-
-    feature_extraction_own_models(use_resnet50=False, path_model=path_model_res18_cifar10,
-                                          path_save_features_val=path_save_features_val,
-                                          path_save_features_test=path_save_features_test)
-
-    path_model_res50_stl10 = paths_models_trained_vm('simclr_res50_stl10_trained_validation_growth')
-    path_save_features_val = paths_features_vm('simclr_res50_stl10_val', folder='finetune_small_data')
-    path_save_features_test = paths_features_vm('simclr_res50_stl10_test', folder='finetune_small_data')
-
-    feature_extraction_own_models(use_resnet50=True, path_model=path_model_res50_stl10,
-                                          path_save_features_val=path_save_features_val,
-                                          path_save_features_test=path_save_features_test)
+    # path_model_res18_cifar10 = paths_models_trained_vm('simclr_res18_cifar10_trained_validation_growth')
+    # path_save_features_val = paths_features_vm('simclr_res18_cifar10_val', folder='finetune_small_data')
+    # path_save_features_test = paths_features_vm('simclr_res18_cifar10_test', folder='finetune_small_data')
+    #
+    # feature_extraction_own_models(use_resnet50=False, path_model=path_model_res18_cifar10,
+    #                                       path_save_features_val=path_save_features_val,
+    #                                       path_save_features_test=path_save_features_test)
+    #
+    # path_model_res50_stl10 = paths_models_trained_vm('simclr_res50_stl10_trained_validation_growth')
+    # path_save_features_val = paths_features_vm('simclr_res50_stl10_val', folder='finetune_small_data')
+    # path_save_features_test = paths_features_vm('simclr_res50_stl10_test', folder='finetune_small_data')
+    #
+    # feature_extraction_own_models(use_resnet50=True, path_model=path_model_res50_stl10,
+    #                                       path_save_features_val=path_save_features_val,
+    #                                       path_save_features_test=path_save_features_test)
 
     '''
     SIMCLR FINETUNE LARGE DATA IN HERE 
     '''
 
-    path_model_res18_stl10 = paths_models_trained_vm('simclr_res18_stl10_trained_raw')
-    path_save_features_val = paths_features_vm('simclr_res18_stl10_val', folder='finetune_large_data')
-    path_save_features_test = paths_features_vm('simclr_res18_stl10_test', folder='finetune_large_data')
-
-    feature_extraction_own_models(use_resnet50=False, path_model=path_model_res18_stl10,
-                                  path_save_features_val=path_save_features_val,
-                                  path_save_features_test=path_save_features_test)
-
-    path_model_res18_cifar10 = paths_models_trained_vm('simclr_res18_cifar10_trained_raw')
-    path_save_features_val = paths_features_vm('simclr_res18_cifar10_val', folder='finetune_large_data')
-    path_save_features_test = paths_features_vm('simclr_res18_cifar10_test', folder='finetune_large_data')
-
-    feature_extraction_own_models(use_resnet50=False, path_model=path_model_res18_cifar10,
-                                  path_save_features_val=path_save_features_val,
-                                  path_save_features_test=path_save_features_test)
-
-    path_model_res50_stl10 = paths_models_trained_vm('simclr_res50_stl10_trained_raw')
-    path_save_features_val = paths_features_vm('simclr_res50_stl10_val', folder='finetune_large_data')
-    path_save_features_test = paths_features_vm('simclr_res50_stl10_test', folder='finetune_large_data')
-
-    feature_extraction_own_models(use_resnet50=True, path_model=path_model_res50_stl10,
-                                  path_save_features_val=path_save_features_val,
-                                  path_save_features_test=path_save_features_test)
+    # path_model_res18_stl10 = paths_models_trained_vm('simclr_res18_stl10_trained_raw')
+    # path_save_features_val = paths_features_vm('simclr_res18_stl10_val', folder='finetune_large_data')
+    # path_save_features_test = paths_features_vm('simclr_res18_stl10_test', folder='finetune_large_data')
+    #
+    # feature_extraction_own_models(use_resnet50=False, path_model=path_model_res18_stl10,
+    #                               path_save_features_val=path_save_features_val,
+    #                               path_save_features_test=path_save_features_test)
+    #
+    # path_model_res18_cifar10 = paths_models_trained_vm('simclr_res18_cifar10_trained_raw')
+    # path_save_features_val = paths_features_vm('simclr_res18_cifar10_val', folder='finetune_large_data')
+    # path_save_features_test = paths_features_vm('simclr_res18_cifar10_test', folder='finetune_large_data')
+    #
+    # feature_extraction_own_models(use_resnet50=False, path_model=path_model_res18_cifar10,
+    #                               path_save_features_val=path_save_features_val,
+    #                               path_save_features_test=path_save_features_test)
+    #
+    # path_model_res50_stl10 = paths_models_trained_vm('simclr_res50_stl10_trained_raw')
+    # path_save_features_val = paths_features_vm('simclr_res50_stl10_val', folder='finetune_large_data')
+    # path_save_features_test = paths_features_vm('simclr_res50_stl10_test', folder='finetune_large_data')
+    #
+    # feature_extraction_own_models(use_resnet50=True, path_model=path_model_res50_stl10,
+    #                               path_save_features_val=path_save_features_val,
+    #                               path_save_features_test=path_save_features_test)
 
 
 
@@ -187,10 +187,10 @@ if __name__ == '__main__':
     #     'dino_vits8',
     #     'dino_vitb16',
     #     'dino_resnet50',
-    #     # 'dinov2_vits14',
-    #     # 'dinov2_vitb14',
-    #     # 'dinov2_vitl14',
-    #     # 'dinov2_vitg14',
+    #     'dinov2_vits14',
+    #     'dinov2_vitb14',
+    #     'dinov2_vitl14',
+    #     'dinov2_vitg14',
     # ]
     #
     # for model_name in model_names:

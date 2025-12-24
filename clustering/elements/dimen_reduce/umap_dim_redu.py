@@ -5,3 +5,4 @@ def umap_reduce_features(features, n_components, random_state):
     reduced_feats = umap_feat.fit_transform(features)
 
     return reduced_feats
+
