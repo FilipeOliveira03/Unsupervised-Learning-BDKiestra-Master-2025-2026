@@ -1,5 +1,6 @@
 import time
 
+from IPython.utils.io import raw_print
 from sklearn.metrics import classification_report
 from sympy.integrals.heurisch import components
 
@@ -15,9 +16,10 @@ from clustering.components.umap_kmeans import predictions_umap_kmeans
 
 from data.elements.labels import create_simple_labels
 from features.elements.load_features import load_features
+from other_utils.elements.label_switch import get_best_clustering_metrics
 from other_utils.elements.paths_vm import *
 from other_utils.elements.show_confusion_matrix import confusion_matrix_display
-from other_utils.elements.show_pca_results import show_results
+from other_utils.elements.show_results import show_results
 from other_utils.elements.show_wrong_predictions import show_wrong_image_names
 
 images_path_test_ngrowth = paths_datasets_vm('anomaly_test_ngrowth')
@@ -42,18 +44,20 @@ def clustering(clustering_methods, path_features_val, path_features_test, use_fi
     labels_images = create_simple_labels(images_path_labels)
     #2, 4, 6, 8, 10, 20, 32, 64, 128, 256
     for n in numbers_dim_redu:
-        pred, dim_reduction_feat = clustering_methods(features_loaded_val, features_loaded_test, n, use_fit_predict, do_fit, model_path)
+        raw_pred, dim_reduction_feat = clustering_methods(features_loaded_val, features_loaded_test, n, use_fit_predict, do_fit, model_path)
         print(f"Number component: {n}")
-        print(classification_report(labels_images, pred))
 
+        best_pred = get_best_clustering_metrics(labels_images, raw_pred, model_name=clustering_methods.__name__)
 
-        #show_wrong_image_names(labels_images, pred, image_names)
+        # print(classification_report(labels_images, raw_pred))
 
-        confusion_matrix_display(labels_images, pred, component= n)
+        #show_wrong_image_names(labels_images, raw_pred, image_names)
 
-        type_graph = ['scatter', 'plot']
+        confusion_matrix_display(labels_images, best_pred, component= n)
 
-        show_results(dim_reduction_feat, pred, image_names_test, type_graph[1], component=n)
+        type_graph = ['2d', '3d']
+
+        #show_results(dim_reduction_feat, best_pred, image_names_test, type_graph[0], component=n, name_clustering=clustering_methods.__name__)
 
     finnish_timer = time.time()
 
@@ -119,9 +123,9 @@ if __name__ == '__main__':
     # path_features_test = paths_features_vm('normal_resnet18_test')
     # model_name = 'resnet18'
 
-    # path_features_val = paths_features_vm('normal_resnet50_val')
-    # path_features_test = paths_features_vm('normal_resnet50_test')
-    # model_name = 'resnet50'
+    path_features_val = paths_features_vm('normal_resnet50_val')
+    path_features_test = paths_features_vm('normal_resnet50_test')
+    model_name = 'resnet50'
 
     '''
     DINO IN HERE
@@ -137,30 +141,30 @@ if __name__ == '__main__':
         'dinov2_vitg14',
     ]
 
-    model_pos = 0
-    path_features_val = paths_features_vm('dino_val', model_names_dino[model_pos])
-    path_features_test = paths_features_vm('dino_test', model_names_dino[model_pos])
-    model_name = model_names_dino[model_pos]
+    # model_pos = 0
+    # path_features_val = paths_features_vm('dino_val', model_names_dino[model_pos])
+    # path_features_test = paths_features_vm('dino_test', model_names_dino[model_pos])
+    # model_name = model_names_dino[model_pos]
 
-
-    use_fit_predict= False
+    use_fit_predict= True
     do_fit = True
 
     functions = [
-        predictions_pca_kmeans,
-        predictions_pca_gmm,
-        predictions_pca_bgm,
-        predictions_fact_anal_kmeans,
+        # predictions_pca_kmeans,
+        # predictions_pca_gmm,
+        # predictions_pca_bgm,
+        # predictions_fact_anal_kmeans,
         predictions_fact_anal_gmm,
-        predictions_fact_anal_bgm,
-        predictions_umap_bgm,
-        predictions_umap_gmm,
-        predictions_umap_kmeans,
+        # predictions_fact_anal_bgm,
+        # predictions_umap_kmeans,
+        # predictions_umap_gmm,
+        # predictions_umap_bgm,
+
     ]
 
     for function in functions:
         print(f"{function}")
         clustering(clustering_methods=function, path_features_val=path_features_val,
-                   path_features_test=path_features_test, use_fit_predict=use_fit_predict, numbers_dim_redu=[4], do_fit= do_fit,
+                   path_features_test=path_features_test, use_fit_predict=use_fit_predict, numbers_dim_redu=[2], do_fit= do_fit,
                    model_path=f'/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/clustering_models/{model_name}/{function.__name__}/model.pkl')
     #[2, 4, 6, 8, 10, 20, 32, 64]

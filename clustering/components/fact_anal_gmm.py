@@ -1,5 +1,5 @@
 from clustering.elements.clustering.gmm import gmm_predictions
-from clustering.elements.dimen_reduce.tsne import fact_anal_reduce_features
+from clustering.elements.dimen_reduce.fa import fact_anal_reduce_features
 from clustering.utils.reduce_dim_feat import reduce_dim_features
 
 def predictions_fact_anal_gmm(features_extracted_val, features_extracted_test, n_components, use_fit_predict, do_fit, model_path):

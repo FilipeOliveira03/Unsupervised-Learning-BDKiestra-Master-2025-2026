@@ -1,5 +1,5 @@
 from clustering.elements.clustering.kmeans import kmeans_predictions
-from clustering.elements.dimen_reduce.tsne import fact_anal_reduce_features
+from clustering.elements.dimen_reduce.fa import fact_anal_reduce_features
 from clustering.utils.reduce_dim_feat import reduce_dim_features
 
 
