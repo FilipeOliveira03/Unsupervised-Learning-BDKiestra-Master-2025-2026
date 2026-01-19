@@ -1,7 +1,8 @@
-# Self-Supervised Anomaly Detection Project
+# Self-Supervised Representation Learning for Bacterial Growth Identification
 
-This project implements an anomaly detection pipeline using Self-Supervised Learning (SSL) models (SimCLR, DINO) and standard backbones (ResNet). It compares feature extraction methods combined with dimensionality reduction and clustering algorithms.
+This project presents a comprehensive benchmarking of unsupervised frameworks for automating the detection of microbial growth in Petri dishes. It evaluates the efficacy of Deep Representation Learning, comparing **Convolutional Neural Networks (ResNet-18/50, SimCLR)** against **Vision Transformers (DINO v1/v2)**, when paired with dimensionality reduction (**PCA, UMAP, Factor Analysis**) and clustering algorithms (**K-Means, GMM, BGM**).
 
+Addressing the limitations of manual annotation and supervised fine-tuning (which often leads to **feature collapse** in this domain), this pipeline demonstrates that Vision Transformer-based architectures, specifically the **DINO framework combined with UMAP and Bayesian Gaussian Mixtures**, offer superior generalization and operational stability, significantly reducing the critical rate of False Negatives in bio-safety workflows.
 ## ⚠️ Important Prerequisites
 
 1. **Root Directory:** To use this project, you must set the folder **`PROJECT`** as the **root** directory in your IDE or terminal.
