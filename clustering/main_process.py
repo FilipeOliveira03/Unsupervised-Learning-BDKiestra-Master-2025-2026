@@ -49,9 +49,9 @@ def clustering(clustering_methods, path_features_val, path_features_test, use_fi
 
         best_pred = get_best_clustering_metrics(labels_images, raw_pred, model_name=clustering_methods.__name__)
 
-        # print(classification_report(labels_images, raw_pred))
+        print(classification_report(labels_images, raw_pred))
 
-        #show_wrong_image_names(labels_images, raw_pred, image_names)
+        show_wrong_image_names(labels_images, raw_pred, image_names_test)
 
         confusion_matrix_display(labels_images, best_pred, component= n)
 

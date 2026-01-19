@@ -37,7 +37,7 @@ class SimCLRDataset(Dataset):
         self.images_path = images_path
         self.image_files = sorted([f for f in os.listdir(images_path) if f.lower().endswith(".avif")])
 
-        # Transformações SimCLR (augmentations aleatórias)
+
         self.transform = transforms.Compose([
             transforms.CenterCrop(1620),
             transforms.RandomResizedCrop(224, scale=(0.5, 1.0)),
@@ -58,7 +58,6 @@ class SimCLRDataset(Dataset):
 
         img = Image.open(path).convert("RGB")
 
-        # Cria duas views aleatórias da mesma imagem
         xi = self.transform(img)
         xj = self.transform(img)
 

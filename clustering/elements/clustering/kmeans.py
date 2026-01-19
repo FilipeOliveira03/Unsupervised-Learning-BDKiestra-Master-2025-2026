@@ -17,7 +17,6 @@ def kmeans_predictions(features_val, features_test, n_clusters, random_state, us
 
             if directory:
                 os.makedirs(directory, exist_ok=True)
-            # -------------------------------------------------------
 
             joblib.dump(kmeans, model_path)
             print(f"Model saved to {model_path}")
@@ -26,7 +25,7 @@ def kmeans_predictions(features_val, features_test, n_clusters, random_state, us
 
         if not os.path.exists(model_path):
             raise FileNotFoundError(
-                f"Erro: O ficheiro '{model_path}' não existe. Defina do_fit=True para o criar primeiro.")
+                f"Error: File '{model_path}' dont exist. Define do_fit=True to create him first.")
 
         kmeans = joblib.load(model_path)
         labels = kmeans.predict(features_test)

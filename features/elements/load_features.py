@@ -7,7 +7,7 @@ def load_features(load_path):
     image_names = data["image_names"]
     features = data["features"]
 
-    print(f"Total imagens carregadas: {len(image_names)}")
-    print(f"Total features extraídas: {len(features)}")
+    print(f"Total images loaded: {len(image_names)}")
+    print(f"Total features extracted: {len(features)}")
 
     return image_names, features

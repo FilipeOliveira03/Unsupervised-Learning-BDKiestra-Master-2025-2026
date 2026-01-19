@@ -20,7 +20,6 @@ def bgm_predictions(features_val, features_test, n_clusters, random_state, use_f
 
             if directory:
                 os.makedirs(directory, exist_ok=True)
-            # -------------------------------------------------------
 
             joblib.dump(bgm, model_path)
             print(f"Model saved to {model_path}")
@@ -29,7 +28,7 @@ def bgm_predictions(features_val, features_test, n_clusters, random_state, use_f
 
         if not os.path.exists(model_path):
             raise FileNotFoundError(
-                f"Erro: O ficheiro '{model_path}' não existe. Defina do_fit=True para o criar primeiro.")
+                f"Error: File '{model_path}' dont exist. Define do_fit=True to create him first.")
 
         bgm = joblib.load(model_path)
         labels = bgm.predict(features_test)

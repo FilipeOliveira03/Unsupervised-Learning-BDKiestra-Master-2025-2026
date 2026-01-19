@@ -14,6 +14,8 @@ from sympy.physics.quantum.tests.test_cartesian import px
 from torch.utils.data import TensorDataset, DataLoader
 from torchvision import transforms
 
+os.environ['UMAP_RANDOM_STATE'] = '42'
+
 
 images_path_val_ngrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/val/no_growth'
 images_path_val_zgrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/val/zgrowth'
@@ -188,7 +190,7 @@ def reduce_dim_features(features):
         return features
 
 def umap_reduce_features(features, n_components, random_state):
-    umap_feat = umap.UMAP(n_components=n_components, random_state=random_state)
+    umap_feat = umap.UMAP(n_components=n_components, random_state=random_state, n_jobs=1)
     reduced_feats = umap_feat.fit_transform(features)
 
     return reduced_feats
@@ -271,6 +273,13 @@ def show_results(pca_fit, predictions, image_names, type_graph, component):
         plt.savefig(path_save + f"plot_graph_save_{component}.png", dpi=300, bbox_inches='tight')
         plt.show()
 
+def show_wrong_image_names(labels_images, pred, image_names):
+    misclassified_idx = np.where(labels_images != pred)[0]
+
+    print("\nincorrect images:")
+    for i in misclassified_idx:
+        print(f"{image_names[i]} -> true: {labels_images[i]}, pred: {pred[i]}")
+
 def clustering():
     start_timer = time.time()
 
@@ -291,7 +300,7 @@ def clustering():
 
     print(classification_report(labels_images, pred))
 
-    # show_wrong_image_names(labels_images, pred, image_names)
+    show_wrong_image_names(labels_images, pred, image_names_test)
 
     confusion_matrix_display(labels_images, pred, component=n)
 
@@ -307,7 +316,7 @@ def clustering():
 
 if __name__ == '__main__':
 
-    #BEFORE RUNNING, INSTALL THE pip install -r requirements.txt
+    #BEFORE RUNNING, INSTALL THE pip install -r requirements_exact.txt
 
     feature_extraction()
     clustering()

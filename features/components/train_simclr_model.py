@@ -25,14 +25,11 @@ def training (path_weight:str, model_name:str, use_resnet50: bool):
 
     checkpoint = torch.load(path_weight, map_location='cpu')
 
-    # O dicionário de pesos está dentro de "state_dict"
     state_dict = checkpoint['state_dict']
 
-    # Alguns checkpoints guardam chaves com prefixo "module." (de DataParallel)
-    # Vamos removê-los para garantir compatibilidade
     new_state_dict = {k.replace("module.", ""): v for k, v in state_dict.items()}
 
-    # Agora carrega os pesos
+
     simclr_model.load_state_dict(new_state_dict, strict=False)
 
     # print(simclr_model)

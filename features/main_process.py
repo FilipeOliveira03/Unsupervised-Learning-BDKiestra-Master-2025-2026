@@ -31,7 +31,6 @@ def feature_extraction_downloaded_weights(use_resnet50: bool, path_model: str, p
 
     checkpoint = torch.load(path_model, map_location='cpu')
 
-    # O dicionário de pesos está dentro de "state_dict"
     state_dict = checkpoint['state_dict']
 
     new_state_dict = {k.replace("module.", ""): v for k, v in state_dict.items()}
@@ -201,18 +200,3 @@ if __name__ == '__main__':
     #                             path_save_features_test=path_save_features_test, model_name=model_name)
 
 
-    '''
-    OTHER
-    '''
-
-    # path_model = paths_models_trained_vm('simclr_res18_stl10_trained_raw')
-    # path_save_features = paths_features_vm('simclr_res18_stl10')
-    # feature_extraction_own_models(use_resnet50=False, path_model=path_model, path_save_features=path_save_features)
-    #
-    # path_model = paths_models_trained_vm('simclr_res18_cifar10_trained_raw')
-    # path_save_features = paths_features_vm('simclr_res18_cifar10')
-    # feature_extraction_own_models(use_resnet50=False, path_model=path_model, path_save_features=path_save_features)
-    #
-    # path_model = paths_models_trained_vm('simclr_res50_stl10_trained_raw')
-    # path_save_features = paths_features_vm('simclr_res50_stl10')
-    # feature_extraction_own_models(use_resnet50=True, path_model=path_model, path_save_features=path_save_features)

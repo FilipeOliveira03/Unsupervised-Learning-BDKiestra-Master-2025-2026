@@ -24,7 +24,7 @@ def gmm_predictions(features_val, features_test, n_components, random_state, use
 
             if directory:
                 os.makedirs(directory, exist_ok=True)
-            # -------------------------------------------------------
+
 
             joblib.dump(gmm, model_path)
             print(f"Model saved to {model_path}")
@@ -33,7 +33,7 @@ def gmm_predictions(features_val, features_test, n_components, random_state, use
 
         if not os.path.exists(model_path):
             raise FileNotFoundError(
-                f"Erro: O ficheiro '{model_path}' não existe. Defina do_fit=True para o criar primeiro.")
+                f"Error: File '{model_path}' dont exist. Define do_fit=True to create him first.")
 
         gmm = joblib.load(model_path)
         labels = gmm.predict(features_test)
