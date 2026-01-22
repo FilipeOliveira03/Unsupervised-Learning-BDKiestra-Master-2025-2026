@@ -116,15 +116,30 @@ Update the returned paths according to your local setup:
 
 ## 🚀 How to Run
 
-### Run the Best Pipeline (End-to-End)
+### Run Inference (Evaluation on Test Set)
+
+Use this command to extract features from the test set using DINO, project them with UMAP, and predict using the Bayesian Gaussian Mixture (BGM) model.
+
+This script executes the full pipeline:
+
+* Feature Extraction (DINO ViT-S/16)
+
+* Dimensionality Reduction (UMAP)
+
+* Clustering / Anomaly Prediction (BGM)
 
 ```bash
-python pipelines/dinovits16_umap_bgm.py
+python pipelines/paper_code/dinovits16_umap_bgm.py
 ```
 
-Or load existing predictions:
+### Visualize Saved Predictions (Fast Mode)
+
+If you have already executed the full pipeline and only want to visualize the results (2D / 3D plots, confusion matrix, wrong predictions) without recomputing features or clusters, use the fast visualization mode:
 
 ```bash
-python pipelines/load_bgm_predictions.py
+python pipelines/paper_code/load_bgm_predictions.py
 ```
+
+
+
 

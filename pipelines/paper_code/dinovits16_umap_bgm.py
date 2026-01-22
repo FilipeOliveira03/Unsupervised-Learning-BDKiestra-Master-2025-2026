@@ -23,13 +23,23 @@ images_path_val_zgrowth = '/media/public_data/datasets/internal/image/object_det
 images_path_test_ngrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/test/no_growth'
 images_path_test_zgrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/test/zgrowth'
 
-path_features_validation = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_colleagues/feat_dino_vits8_val.npz'
-path_features_test = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_colleagues/feat_dino_vits8_test.npz'
+path_features_validation = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_colleagues/feat_dino_vits8_val_total.npz'
+path_features_test = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/features_colleagues/feat_dino_vits8_test_total.npz'
 
+model_save_dir = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/clustering_model_colleagues/'
 
 def load_model_dino(model_name, device):
+    # Constrói o caminho completo do ficheiro (ex: .../dino_vits16.pth)
+    save_path = os.path.join(model_save_dir, f"{model_name}.pth")
+
     repodir_dino = 'facebookresearch/dino:main'
     model = torch.hub.load(repodir_dino, model_name)
+
+    # Cria a pasta se não existir e guarda
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    torch.save(model, save_path)
+    print("Dino saved")
+
     model.to(device)
     return model
 
@@ -126,8 +136,6 @@ def feature_extraction():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dino_model = load_model_dino('dino_vits16', device)
 
-
-
     dataset_val = [
         get_data_dataloader(images_path_val_ngrowth),
         get_data_dataloader(images_path_val_zgrowth),
@@ -153,8 +161,8 @@ def load_features(load_path):
     image_names = data["image_names"]
     features = data["features"]
 
-    print(f"Total imagens carregadas: {len(image_names)}")
-    print(f"Total features extraídas: {len(features)}")
+    print(f"Total images: {len(image_names)}")
+    print(f"Total feat extracted: {len(features)}")
 
     return image_names, features
 
@@ -184,7 +192,6 @@ def create_simple_labels(images_paths):
 
 def reduce_dim_features(features):
     if features.ndim > 2:
-        print(f"[INFO] Flattening features from shape {features.shape}")
         return features.reshape(features.shape[0], -1)
     else:
         return features

@@ -16,13 +16,8 @@ path_features_test = '/media/public_data/Projects/extern/BDKiestra/personal_fold
 images_path_test_ngrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/test/no_growth'
 images_path_test_zgrowth = '/media/public_data/datasets/internal/image/object_detection/BDKiestra/Project_1/WP2/Final_Anomaly_Dataset/test/zgrowth'
 
-# --- CONFIGURAÇÃO DO MODELO ---
-# CAMINHO DO MODELO
-path_model_save = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/clustering_model_colleagues/my_modelo_bgm.pkl'
+path_model_save = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/make_predictions/models/bgm_model.pkl'
 
-# CONTROLO DE EXECUÇÃO (A variável que pediu)
-# True  -> Carrega o modelo do disco e faz APENAS o predict (não treina).
-# False -> Treina o modelo com os dados de validação, GUARDA o modelo e faz o predict.
 LOAD_EXISTING_MODEL = True
 
 
@@ -32,8 +27,8 @@ def load_features(load_path):
     data = np.load(load_path, allow_pickle=True)
     image_names = data["image_names"]
     features = data["features"]
-    print(f"Total imagens carregadas: {len(image_names)}")
-    print(f"Total features extraídas: {len(features)}")
+    print(f"Total images loaded: {len(image_names)}")
+    print(f"Total features extracted: {len(features)}")
     return image_names, features
 
 
@@ -87,7 +82,7 @@ def create_simple_labels(images_paths):
         elif class_name.lower() == "zgrowth" or class_name.lower() == "growth":
             numeric_label = 1
         else:
-            raise ValueError(f"Classe desconhecida: {class_name}")
+            raise ValueError(f"Class unkownd: {class_name}")
 
         images = glob.glob(os.path.join(images_path, "*.AVIF"))
         labels.extend([numeric_label] * len(images))
@@ -110,23 +105,18 @@ def umap_reduce_features(features, n_components, random_state):
 
 
 def bgm_predictions(features_val, features_test, n_clusters, random_state, use_fit_predict, model_path, load_only):
-    """
-    Controla o treino/carregamento do modelo baseado na flag load_only.
-    """
     bgm = None
 
-    # --- MODO 1: Carregar Modelo Existente ---
     if load_only:
         if os.path.exists(model_path):
-            print(f"[INFO] MODO CARREGAMENTO: A carregar modelo BGM de: {model_path}")
+            print(f"Loading BGM from  {model_path}")
             bgm = joblib.load(model_path)
         else:
             raise FileNotFoundError(
-                f"[ERRO] Foi pedido para carregar o modelo, mas o ficheiro não existe em: {model_path}")
+                f"File from model dont exist: {model_path}")
 
-    # --- MODO 2: Treinar e Guardar ---
     else:
-        print("[INFO] MODO TREINO: A treinar novo modelo BGM...")
+        print("Training BGM")
         bgm = BayesianGaussianMixture(n_components=n_clusters, weight_concentration_prior=1e-3,
                                       random_state=random_state)
 
@@ -135,16 +125,13 @@ def bgm_predictions(features_val, features_test, n_clusters, random_state, use_f
         else:
             bgm.fit(features_val)
 
-        # Guardar o modelo
         if model_path:
-            print(f"[INFO] A guardar o modelo treinado em: {model_path}")
+            print(f"Saving model:  {model_path}")
             directory = os.path.dirname(model_path)
             if directory:
                 os.makedirs(directory, exist_ok=True)
             joblib.dump(bgm, model_path)
 
-    # --- Predict (Comum aos dois modos) ---
-    print("[INFO] A fazer predict nos dados de teste...")
     labels = bgm.predict(features_test)
 
     return labels
@@ -163,7 +150,6 @@ def predictions_umap_bgm(features_extracted_val, features_extracted_test, n_comp
     features_test = reduce_dim_features(features_extracted_test)
     reduce_features_test = umap_reduce_features(features_test, n_components, random_state)
 
-    # Passamos a flag load_model_flag para a função de predição
     pred = bgm_predictions(
         features_val=reduce_features_val,
         features_test=reduce_features_test,
@@ -171,16 +157,15 @@ def predictions_umap_bgm(features_extracted_val, features_extracted_test, n_comp
         random_state=random_state,
         use_fit_predict=use_fit_predict,
         model_path=path_model_save,
-        load_only=load_model_flag  # <--- Nova flag passada aqui
+        load_only=load_model_flag
     )
 
     return pred, reduce_features_test
 
 
 def clustering():
-    start_timer = time.time()
 
-    # Carrega dados
+
     _, features_loaded_val = load_features(path_features_validation)
     image_names_test, features_loaded_test = load_features(path_features_test)
 
@@ -193,7 +178,8 @@ def clustering():
 
     labels_images = create_simple_labels(images_path_labels)
 
-    # Chama a função passando a variável global LOAD_EXISTING_MODEL
+    start_timer = time.time()
+
     pred, dim_reduction_feat = predictions_umap_bgm(
         features_loaded_val,
         features_loaded_test,

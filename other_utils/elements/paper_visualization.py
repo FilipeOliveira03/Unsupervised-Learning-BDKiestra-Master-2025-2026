@@ -194,6 +194,49 @@ def generate_comparative_figure_visuals_poster():
     _, coords_2d = predictions_umap_kmeans(feat_val, feat_test, n_components=2, use_fit_predict=False, do_fit=True,
                                            model_path="temp_vis.pkl")
 
+    # ... (O teu código anterior até ao cálculo do coords_2d) ...
+
+    # ==============================================================================
+    # NOVO: IDENTIFICAR O CLUSTER MISTÉRIO
+    # ==============================================================================
+    print("\n--- A investigar o cluster mistério ---")
+
+    # 1. Recuperar os nomes dos ficheiros (normalmente é o primeiro retorno do load_features)
+    # ATENÇÃO: Confirma se load_features devolve (paths, features) ou (ids, features)
+    paths_test, _ = load_features(path_test)
+
+    # 2. Converter coordenadas para DataFrame para facilitar filtragem
+    df_debug = pd.DataFrame(coords_2d, columns=['UMAP1', 'UMAP2'])
+    df_debug['path'] = paths_test  # Adiciona os caminhos ao dataframe
+
+    # 3. Definir o filtro visual
+    # Olhando para a tua imagem C/D, o cluster pequeno está isolado no canto inferior esquerdo.
+    # Vamos assumir que são valores muito baixos em UMAP1 e UMAP2.
+    # Podes precisar de ajustar estes valores depois de veres o print das coordenadas min/max.
+
+    # Exemplo: Vamos ver pontos onde UMAP1 < X e UMAP2 < Y
+    # Primeiro, vê os limites dos teus dados:
+    print("Limites UMAP1:", df_debug['UMAP1'].min(), df_debug['UMAP1'].max())
+    print("Limites UMAP2:", df_debug['UMAP2'].min(), df_debug['UMAP2'].max())
+
+    # AJUSTE ESTES VALORES COM BASE NOS PRINTS ACIMA:
+    # O cluster parece estar bem separado. Se o min for -10, tenta cortar em -8.
+    threshold_x = df_debug['UMAP1'].min() + 2  # Exemplo heurístico
+    threshold_y = df_debug['UMAP2'].min() + 2  # Exemplo heurístico
+
+    # Filtra as imagens "estranhas"
+    mystery_cluster = df_debug[
+        (df_debug['UMAP1'] < threshold_x) &
+        (df_debug['UMAP2'] < threshold_y)
+        ]
+
+    print(f"\nEncontrei {len(mystery_cluster)} imagens no cluster do canto.")
+    print("Aqui estão os caminhos das primeiras 10:")
+    for idx, row in mystery_cluster.head(10).iterrows():
+        print(f" -> {row['path']}")
+
+    # DICA: Se quiseres ver essas imagens, copia os paths impressos e abre-as no explorador.
+
     # CORREÇÃO DE LABELS
     def correct_labels(y_pred, y_true):
         acc = accuracy_score(y_true, y_pred)
