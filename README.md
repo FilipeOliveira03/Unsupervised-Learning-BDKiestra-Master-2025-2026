@@ -114,9 +114,37 @@ Update the returned paths according to your local setup:
 
 ---
 
-## 🚀 How to Run
+# 🚀 How to Run & Inference
 
-### Run Inference (Evaluation on Test Set)
+## 1. Inference Configuration & Run (Crucial Step)
+
+Before running the prediction pipeline on new data, you **must** verify the file paths in the execution script.
+
+Open:
+
+```
+pipelines/make_predictions
+```
+
+Ensure the following variables point to the correct directories provided alongside this project:
+
+| Variable Name in Code | Corresponding Folder         | Description                                               |
+| --------------------- | ---------------------------- | --------------------------------------------------------- |
+| `input_images_dir`    | `./input_images`             | Place the images you want to analyze in this folder.      |
+| `output_sorted_dir`   | `./predictions_input_images` | The script will save the results (CSV files, plots) here. |
+| `model_load_dir`      | `./models`                   | Must contain the pre-trained `.pkl` model files.          |
+
+⚠️ **Note:** If these paths do not match your folder structure, the script will fail with a `FileNotFoundError`.
+
+After changing these files, you can now run the inference code
+
+```bash
+python pipelines\make_predictions\make_predictions.py
+```
+
+---
+
+## 2. Run DINO Pipeline
 
 Use this command to extract features from the test set using DINO, project them with UMAP, and predict using the Bayesian Gaussian Mixture (BGM) model.
 
@@ -128,18 +156,18 @@ This script executes the full pipeline:
 
 * Clustering / Anomaly Prediction (BGM)
 
+
 ```bash
 python pipelines/paper_code/dinovits16_umap_bgm.py
 ```
 
-### Visualize Saved Predictions (Fast Mode)
+---
 
-If you have already executed the full pipeline and only want to visualize the results (2D / 3D plots, confusion matrix, wrong predictions) without recomputing features or clusters, use the fast visualization mode:
+## 3. Visualize Saved Results (Fast Mode)
+
+If you have already executed the DINO pipeline and only want to visualize the results (2D / 3D plots, confusion matrix, wrong predictions) without recomputing features or clusters, use the fast visualization mode:
 
 ```bash
 python pipelines/paper_code/load_bgm_predictions.py
 ```
-
-
-
 
