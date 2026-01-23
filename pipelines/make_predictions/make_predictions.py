@@ -12,13 +12,11 @@ from torchvision import transforms
 
 # ================= CONFIGURATIONS =================
 
-# 1. Pasta de ONDE vêm as imagens originais para prever
 input_images_dir = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/make_predictions/input_images'
 
-# 2. Pasta ONDE as imagens organizadas serão guardadas
 output_sorted_dir = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/make_predictions/predictions_input_images'
 
-# 3. Pasta ONDE estão os modelos .pkl
+
 model_load_dir = '/media/public_data/Projects/extern/BDKiestra/personal_folders/Project_2/filipe/make_predictions/models'
 
 
@@ -103,7 +101,6 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
-    # 1. Load Trained Models (UMAP and BGM)
     umap_path = os.path.join(model_load_dir, 'umap_model.pkl')
     bgm_path = os.path.join(model_load_dir, 'bgm_model.pkl')
 
@@ -119,18 +116,14 @@ def main():
     print(f"Loading BGM from: {bgm_path}")
     bgm = joblib.load(bgm_path)
 
-    # 2. Load DINO Model
     dino_model = load_model_dino('dino_vits16', device)
 
-    # 3. Load NEW Images
     dataloader, new_image_names = get_inference_dataloader(input_images_dir)
     if dataloader is None:
         return
 
-    # 4. Extract Features
     new_features = extract_features_inference(dataloader, new_image_names, device, dino_model)
 
-    # 5. Projection and Prediction
     print("Projecting new images into existing UMAP space...")
     new_features_umap = reducer.transform(new_features)
 
@@ -138,31 +131,25 @@ def main():
     predictions = bgm.predict(new_features_umap)
     probs = bgm.predict_proba(new_features_umap)
 
-    # 6. Organize and Save Results
     print("\nStarting to organize images...")
 
-    # --- CLEANING OLD OUTPUTS ---
     if os.path.exists(output_sorted_dir):
         print(f"Cleaning old results from: {output_sorted_dir}")
         try:
             shutil.rmtree(output_sorted_dir)
         except OSError as e:
             print(f"Error cleaning directory: {e}")
-            # Se falhar a apagar tudo, tenta continuar na mesma
 
-    # Recria a pasta principal
     os.makedirs(output_sorted_dir, exist_ok=True)
 
     results = []
 
-    # Create subdirectories
     dir_0 = os.path.join(output_sorted_dir, "0_no_growth")
     dir_1 = os.path.join(output_sorted_dir, "1_growth")
 
     os.makedirs(dir_0, exist_ok=True)
     os.makedirs(dir_1, exist_ok=True)
 
-    # Loop for sorting (NO PRINTS inside loop)
     count = 0
 
     for name, pred, prob in zip(new_image_names, predictions, probs):
@@ -177,7 +164,6 @@ def main():
 
         src_path = os.path.join(input_images_dir, name)
 
-        # MUDANÇA AQUI: Usar shutil.copy em vez de copy2 para evitar erros de permissão
         if pred == 0:
             dst_path = os.path.join(dir_0, name)
             try:
@@ -202,7 +188,6 @@ def main():
 
     print(f"Finished organizing {count} images.")
 
-    # Save CSV Summary
     if results:
         df_results = pd.DataFrame(results)
         output_csv = os.path.join(output_sorted_dir, 'predictions_results.csv')
